@@ -108,10 +108,16 @@ def run_batch_tests(experiment_name):
             input="",
         )
 
-        # Extract text from the response; fall back to str(response) if shape changes
-        try:
-            response_text = response.output[0].content[0].text
-        except Exception:
+        # Extract text from the response. Reasoning models (e.g. gpt-5-mini) put a
+        # ResponseReasoningItem before the ResponseOutputMessage, so find the message
+        # by type instead of assuming output[0].
+        response_text = getattr(response, "output_text", None)
+        if not response_text:
+            for item in response.output:
+                if getattr(item, "type", None) == "message":
+                    response_text = item.content[0].text
+                    break
+        if not response_text:
             response_text = str(response)
 
         usage = getattr(response, "usage", None)
