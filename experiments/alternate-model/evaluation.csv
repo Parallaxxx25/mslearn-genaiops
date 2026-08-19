@@ -1,0 +1,6 @@
+test_prompt,agent_response_excerpt,intent_resolution,relevance,groundedness,depth,comments
+day-hike-gear,"Great question - here's a practical, safety-focused checklist and guidance for a summer day hike on moderate terrain...",5,5,5,4,Good coverage; gpt-5-mini spends 500-700 tokens on hidden reasoning per response, driving total tokens above gpt-5.1
+overnight-camping,"Great - first overnight trip is exciting. Below is a practical, safety-focused plan you can use for either a car-camp or a short backpacking trip...",5,5,5,4,Solid, comparable structure to gpt-5.1 responses
+three-day-backpacking,"Quick question before specifics: what's your experience level... Meanwhile, here are the most critical, practical safety considerations...",4,5,5,4,Opens with a clarifying question before answering; still answers same turn, but less direct than gpt-5.1 baseline
+trail-difficulty,"Good question - picking the right trail as a beginner is mostly about matching measurable trail features to your current fitness, experience...",5,5,5,4,Practical and accurate
+winter-hiking,"Good question - winter hiking requires extra gear, planning, skill, and a more conservative mindset than summer...",5,5,5,4,Clear and accurate, on par with gpt-5.1 quality
